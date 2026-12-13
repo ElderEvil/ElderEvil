@@ -13,7 +13,7 @@ I build Python backends and run my own services on a K3s cluster. My [lab notes]
   <img src="./assets/activity-light-wide.svg" width="100%" alt="GitHub contributions, streaks, commits, pull requests, issues and reviews over the last 365 days">
 </picture>
 
-<sub>Updated daily from GitHub. Both streaks cover the last 365 days. The brightest bar marks the busiest week.</sub>
+<sub>Daily snapshot of my public GitHub calendar. Streaks count consecutive days within the last 365 days. The highlighted bar marks the busiest week. The four activity counts come from GitHub’s API and may not add up to the calendar total.</sub>
 
 ## Projects
 

@@ -2,10 +2,13 @@
 
 import json
 import math
+import re
 import subprocess
 from datetime import date, datetime, time, timedelta
+from html.parser import HTMLParser
 from itertools import groupby
 from pathlib import Path
+from urllib.request import Request, urlopen
 from zoneinfo import ZoneInfo
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -19,7 +22,6 @@ query($start: DateTime!, $end: DateTime!) {
       totalIssueContributions
       totalPullRequestContributions
       totalPullRequestReviewContributions
-      contributionCalendar { weeks { contributionDays { date contributionCount } } }
     }
   }
 }
@@ -48,12 +50,47 @@ def fetch(now):
     return json.loads(result.stdout)["data"]["user"]["contributionsCollection"]
 
 
-def calendar(data, today):
-    counts = {
-        date.fromisoformat(day["date"]): day["contributionCount"]
-        for week in data["contributionCalendar"]["weeks"]
-        for day in week["contributionDays"]
-    }
+class PublicCalendar(HTMLParser):
+    """Match each public calendar cell to its accessible contribution count."""
+
+    def __init__(self):
+        super().__init__()
+        self.cells = {}
+        self.counts = {}
+        self.target = None
+
+    def handle_starttag(self, tag, attrs):
+        attrs = dict(attrs)
+        if tag == "td" and "data-date" in attrs:
+            self.cells[attrs["id"]] = date.fromisoformat(attrs["data-date"])
+        if tag == "tool-tip":
+            self.target = self.cells.get(attrs.get("for"))
+
+    def handle_data(self, text):
+        if self.target:
+            match = re.match(r"(No|[0-9,]+) contributions? on ", text.strip())
+            if match:
+                number = match[1].replace(",", "")
+                self.counts[self.target] = 0 if number == "No" else int(number)
+
+    def handle_endtag(self, tag):
+        if tag == "tool-tip":
+            self.target = None
+
+
+def public_counts():
+    request = Request(
+        "https://github.com/users/ElderEvil/contributions",
+        headers={"Accept-Language": "en", "User-Agent": "ElderEvil-profile"},
+    )
+    parser = PublicCalendar()
+    with urlopen(request, timeout=30) as response:
+        parser.feed(response.read().decode())
+    parser.close()
+    return parser.counts
+
+
+def calendar(counts, today):
     dates = [today - timedelta(days=i) for i in reversed(range(DAYS))]
     values = [counts[d] for d in dates]
     if not all(type(n) is int and n >= 0 for n in values) or not sum(values):
@@ -119,7 +156,10 @@ def render(dates, values, data, *, light=False, compact=False, theme="violet"):
         if i:
             rule(width * i / 3, 26, width * i / 3, 90)
         label(x, 56, f"{n:,}", 37 if compact else 40, color, 700)
-        label(x, 85, title if not i else title + " (days)", 16 if compact else 17)
+        if compact:
+            label(x, 87, title, 20)
+        else:
+            label(x, 85, title if not i else title + " (days)", 17)
 
     # One bar per calendar week, with partial weeks at the edges.
     weeks = []
@@ -130,12 +170,12 @@ def render(dates, values, data, *, light=False, compact=False, theme="violet"):
     ceiling = math.ceil(peak / 20) * 20
     left, right, baseline = 54, width - 26, 252
     step = (right - left) / len(weeks)
-    label(26, 132, "Weekly contributions", 17, text, 700, "start")
-    label(right, 132, f"{start} – {end}", 16, muted, 400, "end")
+    label(26, 132, "Weekly contributions", 20 if compact else 17, text, 700, "start")
+    label(right, 132, f"{start} – {end}", 18 if compact else 16, muted, 400, "end")
     for mark in (0, ceiling // 2, ceiling):
         y = baseline - 96 * mark / ceiling
         rule(left, y, right, y)
-        label(left - 9, int(y + 5), mark, 14, muted, 400, "end")
+        label(left - 9, int(y + 5), mark, 18 if compact else 14, muted, 400, "end")
     for i, (day, count) in enumerate(weeks):
         x = left + step * i
         h = 96 * count / ceiling
@@ -146,13 +186,18 @@ def render(dates, values, data, *, light=False, compact=False, theme="violet"):
             )
     for i in range(7):
         idx = round((len(weeks) - 1) * i / 6)
-        label(left + (idx + 0.5) * step, 276, weeks[idx][0].strftime("%b"), 15)
+        label(
+            left + (idx + 0.5) * step,
+            276,
+            weeks[idx][0].strftime("%b"),
+            18 if compact else 15,
+        )
     rule(24, 295, width - 24, 295)
     for i, (caption, value) in enumerate(stats):
         if compact:
             x = 30 + i % 2 * mid
             y = 342 + i // 2 * 47
-            label(x, y, caption, 18, muted, 400, "start")
+            label(x, y, caption, 21, muted, 400, "start")
             label(x + mid - 60, y, f"{value:,}", 22, text, 700, "end")
         else:
             x = width * (i + 0.5) / 4
@@ -163,8 +208,12 @@ def render(dates, values, data, *, light=False, compact=False, theme="violet"):
 
 def main():
     now = datetime.now(KYIV)
-    data = fetch(now)
-    dates, values = calendar(data, now.date())
+    counts = public_counts()
+    today = min(now.date(), max(counts))
+    if (now.date() - today).days > 1:
+        raise ValueError("GitHub calendar is stale")
+    dates, values = calendar(counts, today)
+    data = fetch(min(now, datetime.combine(today, time(23, 59, 59), KYIV)))
     theme = (ROOT / "themes/active").read_text().strip()
     if theme not in {"violet", "lime"}:
         raise ValueError("Choose violet or lime in themes/active")
