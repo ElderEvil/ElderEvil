@@ -8,4 +8,4 @@ uses the repository's Actions token. The calculator accepts a streak through yes
 until today ends and limits both streaks to the 365-day window shown.
 
 The violet illustration was created with the built-in image generator using
-`prompt.txt` and the monitor edit in `linux-prompt.txt`. The personal reference images and video are excluded.
+`prompt.txt`, `linux-prompt.txt` and `focus-prompt.txt`. The personal reference images and video are excluded.
