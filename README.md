@@ -1,59 +1,24 @@
-<div align="center">
-  <a href="https://evillab.tech">
-    <img src="https://readme-typing-svg.herokuapp.com?font=Fira+Code&weight=600&size=28&pause=1000&color=58A6FF&center=true&vCenter=true&width=500&lines=Elder.Evil;Python+Developer;FastAPI+%26+Pytest+Learner;Homelab+Enthusiast;blog.evillab.tech" alt="Typing SVG" />
-  </a>
-  <br/>
-  <a href="https://evillab.tech"><sup>evillab.tech</sup></a>
-  <br/><br/>
-  <img src="https://img.shields.io/badge/Python-3776AB?style=for-the-badge&logo=python&logoColor=white" />
-  <img src="https://img.shields.io/badge/FastAPI-009688?style=for-the-badge&logo=fastapi&logoColor=white" />
-  <img src="https://img.shields.io/badge/Django-092E20?style=for-the-badge&logo=django&logoColor=white" />
-  <img src="https://img.shields.io/badge/Docker-2496ED?style=for-the-badge&logo=docker&logoColor=white" />
-  <img src="https://img.shields.io/badge/Kubernetes-326CE5?style=for-the-badge&logo=kubernetes&logoColor=white" />
-  <img src="https://img.shields.io/badge/Linux-FCC624?style=for-the-badge&logo=linux&logoColor=black" />
-</div>
+<a href="https://evillab.tech/"><img src="./assets/elder-evil.png" width="100%" alt="Elder.Evil · Python backend developer in Kharkiv, Ukraine · EvilLab"></a>
 
+I build Python backends and run my own services on a K3s cluster. My [lab notes](https://blog.evillab.tech/) cover the parts that took longer than expected.
 
+**In the lab** · Python · FastAPI · Django · Wagtail · pytest · Docker · Linux
 
-```yaml
-location: Kharkiv, Ukraine
-timezone: UTC+3
-learning: FastAPI, Pytest, Wagtail
-interests: Python, self-hosting, homelab, k3s, automation
-site: https://evillab.tech
-```
+## GitHub activity
 
+<picture>
+  <source media="(max-width: 600px) and (prefers-color-scheme: dark)" srcset="./assets/activity-dark-compact.svg">
+  <source media="(max-width: 600px)" srcset="./assets/activity-light-compact.svg">
+  <source media="(prefers-color-scheme: dark)" srcset="./assets/activity-dark-wide.svg">
+  <img src="./assets/activity-light-wide.svg" width="100%" alt="GitHub contributions, streaks, commits, pull requests, issues and reviews over the last 365 days">
+</picture>
 
-## GitHub Analytics
+<sub>Updated daily from GitHub. Both streaks cover the last 365 days. The brightest bar marks the busiest week.</sub>
 
-<div align="center">
-  <img src="https://github-profile-summary-cards.vercel.app/api/cards/stats?username=ElderEvil&theme=github_dark" alt="Stats" />
-</div>
+## Projects
 
-<div align="center">
-  <img src="https://github-profile-summary-cards.vercel.app/api/cards/profile-details?username=ElderEvil&theme=github_dark" alt="Contribution Graph" />
-</div>
+- **[Fallout Shelter](https://fallout.evillab.tech/)** · Run an underground vault and keep its dwellers alive. [FastAPI + Vue source](https://github.com/ElderEvil/falloutProject)
+- **[Celestial Insight](https://arcana.evillab.tech/)** · Draw tarot cards and explore a reading with one of six guides, in English or Ukrainian. [Django source](https://github.com/ElderEvil/celestial-insight)
+- **[LunaNotes](https://github.com/ElderEvil/lunar-notes)** · Turn recordings into transcripts and summaries with FFmpeg and Whisper.
 
-<div align="center">
-  <img src="https://github-readme-streak-stats.herokuapp.com/?user=ElderEvil&theme=github_dark&hide_border=true" alt="GitHub Streak" />
-</div>
-
-
-## Popular Repositories
-
-- [falloutProject](https://github.com/ElderEvil/falloutProject) — Fallout Shelter python implementation. ⭐2 ![Python](https://img.shields.io/badge/Python-lightgrey?style=flat&logo=github)
-- [bazzite-skill](https://github.com/ElderEvil/bazzite-skill) —  ⭐1
-- [fastapi-quickstart](https://github.com/ElderEvil/fastapi-quickstart) — A package for rapid FastAPI development. ⭐1 ![Python](https://img.shields.io/badge/Python-lightgrey?style=flat&logo=github)
-
-
----
-
-<details>
-<summary><b>Activity Graph</b></summary>
-<br/>
-<img src="https://github-readme-activity-graph.vercel.app/graph?username=ElderEvil&theme=github-dark&hide_border=true&area=true" alt="Activity Graph" />
-</details>
-
-<div align="center">
-  <sub>Last updated: 2026-12-13 20:37 UTC</sub>
-</div>
+[FastAPI Quickstart](https://github.com/ElderEvil/fastapi-quickstart) · [Bazzite skill](https://github.com/ElderEvil/bazzite-skill) · [All repositories](https://github.com/ElderEvil?tab=repositories)
